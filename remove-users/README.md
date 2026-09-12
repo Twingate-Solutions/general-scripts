@@ -29,7 +29,7 @@ Run the script using the following command:
 ```
 
 - `<group_id>`: The ID of the group from which users will be removed.
-- `<network_name>`: This is your Twingate network name, ie networkname.twingate.com.
+- `<network_name>`: The label(s) before `.twingate.com` in your Admin Console URL — `acme` for `acme.twingate.com`, or `acme.us1` for a shard-based `acme.us1.twingate.com`. Not the full FQDN.
 - `<api_token>`: This is a Twingate API token, with read/write permissions.
 
 ### Example

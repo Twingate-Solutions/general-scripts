@@ -12,7 +12,8 @@
 # Make sure that the Twingate Python CLI is installed and functional
 # It requires requests and pandas to be installed already
 
-# Make sure to replace '<network_name>' with your TG network name and
+# Make sure to replace '<network_name>' with your TG network name - the label(s) before
+# .twingate.com in your Admin Console URL (acme, or acme.us1 on shard-based tenants) - and
 # '<api_token>' with your TG API token that has read/write access
 
 # Get the group_id parameter

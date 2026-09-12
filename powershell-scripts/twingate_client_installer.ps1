@@ -104,8 +104,10 @@ $enableDebugLogging = $false
 ##         Set Variables         ##
 ###################################
 
-# Twingate network subnet name, ie the subdomain part of networkname.twingate.com when you log in to the Admin Console
-# It's important to change this to your network subnet name if you want to auto-populate it.
+# Twingate network name, ie the label(s) before .twingate.com in your Admin Console URL when you log in.
+# For acme.twingate.com use "acme"; for a shard-based acme.us1.twingate.com use "acme.us1".  Copy it from
+# the console rather than assuming a single label.
+# It's important to change this to your own value if you want to auto-populate it.
 # If you are installing a machinekey.conf then that will override this.
 $twingateNetworkName = "network" 
 

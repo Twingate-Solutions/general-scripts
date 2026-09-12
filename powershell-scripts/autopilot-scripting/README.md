@@ -72,7 +72,7 @@ awkward). A CLI value always overrides the baked-in default.
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `-ServiceKey` / `$inlineServiceKey` | — | Service key JSON. Pass as a string, or paste into the inline block. **Required** (one or the other). |
-| `-TwingateNetworkName` | derived from key | Network subdomain (`acme`). Auto-derived from the key's `network` field; override only if needed. |
+| `-TwingateNetworkName` | derived from key | The label(s) before `.twingate.com` in your Admin Console URL — `acme` for `acme.twingate.com`, or `acme.us1` for a shard-based `acme.us1.twingate.com`. Auto-derived from the key's `network` field; override only if needed. |
 | `-DeployDir` | `C:\ProgramData\TwingateDeploy` | Persistent admin-only dir the promote script is staged into and run from. |
 | `-LoginTaskName` | `Twingate Promote To User Mode` | Name of the first-logon task. Must match the promote script's own default so it can self-remove. |
 | `-PromoteDelayMinutes` | `10` | Minutes after logon before the promotion fires (lets the network/session settle). `0` = immediate. |
@@ -103,7 +103,8 @@ it on first logon. In order, it:
    exits without changes and **leaves the task** so it retries.
 2. Downloads the latest Windows EXE.
 3. Stops the headless service/process and **uninstalls the existing Twingate app**.
-4. Reinstalls in **user mode** (`network=<network>.twingate.com`, no `service_secret`,
+4. Reinstalls in **user mode** (`network=<network>.twingate.com`, where `<network>` is
+   `acme` or, on shard-based tenants, `acme.us1`; no `service_secret`,
    with `auto_update=true no_optional_updates=true`).
 5. Forces the service to **Automatic** and starts it — **this is the success signal**: if
    the reinstall failed the service won't start, the run is treated as failed, and the
@@ -119,7 +120,7 @@ Transcript: `C:\ProgramData\Twingate\promote-to-user.log`.
 
 | Parameter | Default | Purpose |
 | --- | --- | --- |
-| `-TwingateNetworkName` | — (**required**) | Subdomain only (`acme`), not the FQDN. Pre-configures the reinstalled client. |
+| `-TwingateNetworkName` | — (**required**) | The label(s) before `.twingate.com` in your Admin Console URL — `acme` for `acme.twingate.com`, or `acme.us1` for a shard-based `acme.us1.twingate.com` (not the whole URL). Pre-configures the reinstalled client. |
 | `-LoginTaskName` | `Twingate Promote To User Mode` | Name of the task to self-remove. Must match what the installer registered. |
 | `-SkipIfAlreadyUserMode` | off | Skip the reinstall if `Twingate.exe` is already present; still launches + cleans up. |
 | `-WaitForConnectivity` | off | Probe the internet first and bail (without self-removing) if offline. Set by the installer's `-RetryUntilOnline`. |

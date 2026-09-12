@@ -40,9 +40,11 @@
     argument, and deleted afterward.
 
 .PARAMETER TwingateNetworkName
-    Network subdomain (the "<network>" in <network>.twingate.com) baked into the
-    follow-up promote task. Optional: if omitted, it is derived from the "network"
-    field of the service key. Pass it explicitly if the key has no network field.
+    The label(s) before ".twingate.com" in your Admin Console URL - "acme" for
+    acme.twingate.com, or "acme.us1" for a shard-based acme.us1.twingate.com -
+    baked into the follow-up promote task. Optional: if omitted, it is derived
+    from the "network" field of the service key. Pass it explicitly if the key
+    has no network field.
 
 .PARAMETER DeployDir
     Persistent admin-only directory the promote script is staged into and run
@@ -128,8 +130,9 @@ param(
     # "Editable defaults" block in the Configuration section, so they can be
     # baked into the staged script; anything passed on the CLI wins over that.
 
-    # Network subdomain baked into the follow-up promote task. Blank/omitted =
-    # derive from the "network" field of the service key.
+    # Network name baked into the follow-up promote task - the label(s) before
+    # .twingate.com in your Admin Console URL ("acme", or "acme.us1" on shard-based
+    # tenants). Blank/omitted = derive from the "network" field of the service key.
     [Parameter()]
     [string]$TwingateNetworkName,
 

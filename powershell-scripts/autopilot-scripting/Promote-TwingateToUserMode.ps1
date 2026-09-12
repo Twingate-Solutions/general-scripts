@@ -37,9 +37,10 @@
 
 [CmdletBinding()]
 param(
-    # Twingate network subdomain, i.e. the "<network>" in <network>.twingate.com.
-    # REQUIRED so the reinstalled client is pre-configured and the user is not
-    # prompted to type the network name.
+    # Twingate network name - the label(s) before .twingate.com in your Admin
+    # Console URL ("acme" for acme.twingate.com, or "acme.us1" for a shard-based
+    # acme.us1.twingate.com). REQUIRED so the reinstalled client is pre-configured
+    # and the user is not prompted to type the network name.
     [Parameter(Mandatory = $true)]
     [ValidateNotNullOrEmpty()]
     [string]$TwingateNetworkName,

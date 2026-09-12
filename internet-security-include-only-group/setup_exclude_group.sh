@@ -11,13 +11,15 @@
 # Usage: ./setup_exclude_group.sh <include_group_id> <exclude_group_id> <twingate_network_name> <api_token>
 # Example: ./setup_exclude_group.sh 123456789 987654321 mynetworkname tgapitoken
 
-# Group IDs can be copied from the URL in the Twingate Admin Console ex: https://networkname.twingate.com/groups/123456789
+# Group IDs can be copied from the URL in the Twingate Admin Console, ex: https://<admin-console-host>/groups/123456789
+# where <admin-console-host> is your Admin Console host - acme.twingate.com or acme.us1.twingate.com
 
 # Get the group_id parameters
 include_group_id="$1"
 exclude_group_id="$2"
 
 # Get the Twingate network name and API token
+# twingate_network_name: the label(s) before .twingate.com in your Admin Console URL (acme, or acme.us1 on shard-based tenants)
 twingate_network_name="$3"
 api_token="$4"
 

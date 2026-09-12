@@ -32,7 +32,7 @@ Run the script using the following command:
 
 - `<include_group_id>`: The ID of the include group.
 - `<exclude_group_id>`: The ID of the exclude group to be updated.
-- `<twingate_network_name>`: The name of your Twingate network.
+- `<twingate_network_name>`: The label(s) before `.twingate.com` in your Admin Console URL — `acme` for `acme.twingate.com`, or `acme.us1` for a shard-based `acme.us1.twingate.com`. Copy it from the console rather than assuming a single label.
 - `<api_token>`: Your Twingate API token.
 
 ### Example
@@ -41,7 +41,7 @@ Run the script using the following command:
 ./setup_exclude_group.sh 123456789 987654321 mynetworkname tgapitoken
 ```
 
-Group IDs can be obtained from the URL in the Twingate Admin Console, for example: `https://networkname.twingate.com/groups/123456789`
+Group IDs can be obtained from the URL in the Twingate Admin Console, for example: `https://<admin-console-host>/groups/123456789`, where `<admin-console-host>` is your Admin Console host — `acme.twingate.com` or `acme.us1.twingate.com`.
 
 ## Script Explanation
 
