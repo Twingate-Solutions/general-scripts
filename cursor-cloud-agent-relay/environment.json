@@ -1,5 +1,0 @@
-{
-  "install": "curl -fsSL https://binaries.twingate.com/client/linux/install.sh | sudo bash && sudo apt-get update && sudo apt-get install -y nftables redsocks stunnel4",
-  "start": "bash .cursor/twingate-relay.sh",
-  "egressAllowlist": ["proxy.example.com", "binaries.twingate.com", "packages.twingate.com", "s3.amazonaws.com", "*.ubuntu.com"]
-}

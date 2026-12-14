@@ -22,7 +22,6 @@ usage. Start there; this page is just the index.
 | [`remove-users/`](remove-users/) | Bulk-remove all users from a Twingate group via the Twingate CLI | Linux/macOS | Bash |
 | [`internet-security-include-only-group/`](internet-security-include-only-group/) | Populate an exclude group from an include group for an Internet Security rollout, via the Twingate CLI | Linux/macOS | Bash |
 | [`keycloak-group-sync/`](keycloak-group-sync/) | One-way sync of Keycloak group membership into Twingate groups (the Keycloak integration is OIDC sign-in only, no SCIM) | Cross-platform | Python |
-| [`cursor-cloud-agent-relay/`](cursor-cloud-agent-relay/) | Run the Twingate Client in Cursor cloud agents when Cursor's network allowlist is on, through a customer-hosted proxy | Linux | Bash |
 
 ## Conventions
 
