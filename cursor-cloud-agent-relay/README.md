@@ -23,7 +23,8 @@ Set up a forward proxy on a VM with a public DNS name (for example, `proxy.examp
 - Accept TLS on port 443 with a valid certificate for that name.
 - Require a username and password (basic auth). Keep the password secret.
 - Allow only `CONNECT` requests, only to TCP ports 443 and 30000-31000, and never to private addresses (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10`, `127.0.0.0/8` and `169.254.0.0/16`, which includes the cloud metadata server).
-- Allow a tunnel only if the hostname in its TLS handshake (SNI) is under `twingate.com`, `pubnub.com`, `pubnubapi.com`, or `pndsn.com`.
+
+We also recommend allowing a `CONNECT` tunnel only if the hostname in its TLS handshake (SNI) is under `twingate.com`, `pubnub.com`, `pubnubapi.com`, or `pndsn.com`, so the proxy can't be used as a general-purpose proxy.
 
 Then set these firewall rules on the VM:
 
